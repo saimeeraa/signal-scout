@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local dashboard for finding publicly listed business emails on authorized domains.">
+  <title>Signal Scout · Email Finder</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div>
+          <div class="eyebrow">LOCAL RESEARCH DESK</div>
+          <div class="brand-name">Signal Scout</div>
+        </div>
+      </div>
+      <div class="local-badge"><span class="pulse"></span> Runs on this PC</div>
+    </header>
+
+    <nav class="view-tabs" role="tablist" aria-label="Dashboard views">
+      <button class="view-tab active" id="scan-tab" data-view="scan-view" role="tab" aria-selected="true" type="button">New scan</button>
+      <button class="view-tab" id="history-tab" data-view="history-view" role="tab" aria-selected="false" type="button">Saved history <span id="history-count">0</span></button>
+    </nav>
+
+    <main id="scan-view" class="view-panel">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow accent">PUBLIC CONTACT DISCOVERY</p>
+          <h1>Turn a domain list into a clean contact file.</h1>
+          <p class="lede">Paste authorized domains, scan their public pages, and export the business emails you find—without guessing addresses or leaving this dashboard.</p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core">@</div>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="panel input-panel">
+          <div class="panel-heading">
+            <div><span class="step">01</span><h2>Drop in domains</h2></div>
+            <span class="hint">one per line, comma, or space</span>
+          </div>
+          <label class="sr-only" for="domains">Authorized domain list</label>
+          <textarea id="domains" spellcheck="false" placeholder="acme.com\nexample.org\nhttps://northstar.io"></textarea>
+          <div class="input-footer">
+            <span id="domain-count">0 domains detected</span>
+            <button class="text-button" id="clear-domains" type="button">Clear</button>
+          </div>
+          <div class="controls-row">
+            <label class="select-label" for="max-pages">Pages per domain
+              <select id="max-pages"><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option></select>
+            </label>
+            <div class="scan-actions"><button class="primary-button" id="scan-button" type="button"><span>Scan public pages</span><span class="button-icon">↗</span></button><button class="stop-button" id="stop-button" type="button" hidden>Stop scan</button></div>
+          </div>
+          <p class="scope-note"><span>ⓘ</span> Checks home, contact, about, team, support, and similar public pages. Robots.txt and same-host boundaries are respected.</p>
+        </article>
+
+        <aside class="panel activity-panel" aria-live="polite">
+          <div class="panel-heading"><div><span class="step">02</span><h2>Scan activity</h2></div><span class="activity-state" id="activity-state">Idle</span></div>
+          <div class="activity-log" id="activity-log" role="log" aria-label="Scan activity log">
+            <div class="activity-empty" id="activity-empty"><span class="activity-empty-icon">◌</span><strong>Waiting for a scan</strong><small>Live progress will appear here.</small></div>
+          </div>
+          <div class="activity-footer"><span id="activity-summary">0 events</span><span class="live-tag" id="activity-live" hidden><i></i> Live</span></div>
+        </aside>
+      </section>
+
+      <section class="panel results-panel" aria-live="polite">
+        <div class="results-header">
+          <div><div class="eyebrow">03 · RESULTS</div><h2 id="results-title">Ready when you are</h2></div>
+          <div class="stats"><div><strong id="stat-emails">0</strong><span>emails</span></div><div><strong id="stat-domains">0</strong><span>scanned</span></div><div><strong id="stat-sources">0</strong><span>sources</span></div><div><strong id="stat-issues">0</strong><span>issues</span></div></div>
+        </div>
+        <div class="results-toolbar">
+          <div class="search-wrap"><span aria-hidden="true">⌕</span><label class="sr-only" for="filter">Filter results</label><input id="filter" type="search" placeholder="Filter email, domain, or source"></div>
+          <div class="export-actions">
+            <button class="secondary-button" id="copy-emails" type="button" disabled>Copy emails</button>
+            <button class="secondary-button" id="copy-csv" type="button" disabled>Copy CSV</button>
+            <div class="download-group"><button class="secondary-button" id="download-menu" type="button" disabled>Download <span>⌄</span></button><div class="download-menu" id="download-options" hidden><button data-format="csv" type="button">CSV spreadsheet</button><button data-format="json" type="button">JSON records</button><button data-format="txt" type="button">Plain text</button><button data-format="md" type="button">Markdown table</button></div></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>EMAIL</th><th>DOMAIN</th><th>SOURCE PAGE</th><th>TYPE</th></tr></thead><tbody id="results-body"><tr class="empty-row"><td colspan="4"><div class="empty-state"><div class="empty-icon">◎</div><strong>Your results will appear here</strong><span>Start with a list of domains above.</span></div></td></tr></tbody></table>
+        </div>
+        <div class="error-box" id="error-box" hidden></div>
+      </section>
+    </main>
+
+    <main id="history-view" class="view-panel" hidden>
+      <section class="hero history-hero">
+        <div class="hero-copy"><p class="eyebrow accent">LOCAL ARCHIVE</p><h1>Your extracted data, kept separate.</h1><p class="lede">Every completed scan is saved in this browser so you can reopen, copy, or download older results without mixing them into a new scan.</p></div>
+      </section>
+      <section class="panel history-panel">
+        <div class="history-toolbar"><div><div class="eyebrow">SAVED SCANS</div><h2>Scan history</h2></div><div class="history-actions"><button class="secondary-button" id="export-history" type="button" disabled>Export history</button><button class="text-button danger-button" id="clear-history" type="button" disabled>Clear history</button></div></div>
+        <div class="history-list" id="history-list"><div class="history-empty"><strong>No saved scans yet</strong><span>Complete a scan and it will appear here automatically.</span></div></div>
+      </section>
+      <section class="panel history-detail" id="history-detail" hidden>
+        <div class="results-header"><div><div class="eyebrow">SELECTED ARCHIVE</div><h2 id="history-detail-title">Saved result</h2></div><div class="export-actions"><button class="secondary-button" id="history-copy-emails" type="button">Copy emails</button><button class="secondary-button" id="history-copy-csv" type="button">Copy CSV</button><div class="download-group"><button class="secondary-button" id="history-download-menu" type="button">Download <span>⌄</span></button><div class="download-menu" id="history-download-options" hidden><button data-history-format="csv" type="button">CSV spreadsheet</button><button data-history-format="json" type="button">JSON records</button><button data-history-format="txt" type="button">Plain text</button><button data-history-format="md" type="button">Markdown table</button></div></div></div></div>
+        <div class="table-wrap"><table><thead><tr><th>EMAIL</th><th>DOMAIN</th><th>SOURCE PAGE</th><th>TYPE</th></tr></thead><tbody id="history-results-body"></tbody></table></div>
+      </section>
+    </main>
+
+    <footer><span>Signal Scout · local-only dashboard</span><span class="creator-credit">Created by <strong>Shaik Sai Meera</strong> · <a href="https://shaiksaimeera.in/" target="_blank" rel="noreferrer">Website</a> · <a href="https://www.instagram.com/shaiksaimeera/" target="_blank" rel="noreferrer">Instagram</a> · <a href="https://www.facebook.com/sai.nandigama" target="_blank" rel="noreferrer">Facebook</a></span><span>Use only with domains you own or are authorized to assess.</span><span class="disclaimer">We are not responsible for misuse or consequences.</span></footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
