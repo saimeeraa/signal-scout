@@ -2,6 +2,10 @@
 
 Local, dependency-free dashboard for finding publicly listed business emails on domains you own or are authorized to assess.
 
+[![Checks](https://github.com/saimeeraa/signal-scout/actions/workflows/checks.yml/badge.svg)](https://github.com/saimeeraa/signal-scout/actions/workflows/checks.yml)
+
+Repository: [github.com/saimeeraa/signal-scout](https://github.com/saimeeraa/signal-scout)
+
 > **Responsible use:** Only scan domains you control or have explicit permission to assess. Signal Scout does not guess addresses, bypass access controls, or collect credentials.
 
 ## What it does
