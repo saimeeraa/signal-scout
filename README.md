@@ -1,6 +1,6 @@
 # Signal Scout
 
-Local, dependency-free dashboard for finding publicly listed business emails on domains you own or are authorized to assess.
+Signal Scout is a local, dependency-free website scraper with a graphical web interface (GUI). You provide a list of domains you own or are authorized to assess; it visits their public website pages on your computer and gathers email addresses that are already publicly displayed there.
 
 [![Checks](https://github.com/saimeeraa/signal-scout/actions/workflows/checks.yml/badge.svg)](https://github.com/saimeeraa/signal-scout/actions/workflows/checks.yml)
 
@@ -10,11 +10,13 @@ Repository: [github.com/saimeeraa/signal-scout](https://github.com/saimeeraa/sig
 
 ## What it does
 
-Signal Scout accepts a list of authorized domains and checks a small, controlled set of public website pages for business email addresses that are already visible in page text or exposed through `mailto:` links. It produces a clean result list with the email, domain, source page, and discovery type.
+Signal Scout accepts a list of authorized domain names—not an email list—and checks a small, controlled set of public website pages for business email addresses that are already visible in page text or exposed through `mailto:` links. It produces a clean result list with the email, domain, source page, and discovery type.
+
+The GUI runs on your own computer at `127.0.0.1`. The local server performs the website requests, while the browser GUI displays progress and results. No domain list or extracted results are uploaded to a Signal Scout cloud service.
 
 ## How it works
 
-1. The dashboard normalizes pasted domain names and removes duplicates.
+1. You paste domain names into the local GUI; the dashboard normalizes them and removes duplicates.
 2. The local Python server tries normal HTTPS, `www`, and HTTP variants.
 3. It reads `robots.txt` when available and stays on the same host.
 4. It checks the home page and common contact/about/support/team/legal paths.
@@ -29,6 +31,7 @@ Signal Scout accepts a list of authorized domains and checks a small, controlled
 - Makes failures understandable by showing DNS, HTTP, TLS, redirect, and no-result messages.
 - Keeps earlier scans separate so results can be compared or exported later.
 - Runs locally without an external enrichment account, API key, or npm dependency.
+- Gives you a simple GUI instead of requiring command-line scraper knowledge.
 
 ## Data and privacy
 
